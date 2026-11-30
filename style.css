@@ -1,0 +1,473 @@
+/* =========================================================================
+   CULTURE PRESERVE — STYLESHEET
+   -------------------------------------------------------------------------
+   1. THEME      ← change colors, fonts, sizes here. Most restyling is here.
+   2. Base       page-wide defaults
+   3. Masthead   the big title at the top + section nav
+   4. Home       lead story, card grid, artist index
+   5. Story      a single video / interview / article page
+   6. Playlist   the song list + the player bar at the bottom
+   7. Footer
+   8. Mobile     adjustments for small screens
+   ========================================================================= */
+
+
+/* ---------- 1. THEME ---------------------------------------------------- */
+:root {
+  /* Colors */
+  --paper:   #faf8f4;   /* page background */
+  --ink:     #141414;   /* main text */
+  --muted:   #6b6660;   /* secondary text: dates, summaries */
+  --rule:    #d9d4cb;   /* thin divider lines */
+  --accent:  #c8321e;   /* the red used for labels, links, highlights */
+  --card-bg: #efebe4;   /* background shown behind images while they load */
+
+  /* Fonts (must also be loaded in index.html <head>) */
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans:  "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
+
+  /* Sizes */
+  --page-width: 1200px;  /* max width of the whole layout */
+  --text-width: 680px;   /* max width of article text (keep ~60–75 characters) */
+  --body-size:  19px;    /* article paragraph size */
+  --wordmark-size: clamp(3rem, 10vw, 7.5rem); /* the giant site title */
+
+  /* Image shape on cards: 3 / 2 landscape, 4 / 5 portrait, 1 / 1 square */
+  --card-ratio: 3 / 2;
+}
+
+
+/* ---------- 2. Base ----------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, video { display: block; max-width: 100%; }
+
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--accent); }
+
+button { font: inherit; color: inherit; cursor: pointer; }
+
+.wrap {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Small uppercase labels used all over (e.g. "INTERVIEW · MOTHWIRE") */
+.kicker, .label {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.kicker { color: var(--accent); margin: 0 0 10px; }
+.kicker a:hover { text-decoration: underline; }
+.label  { color: var(--muted); margin: 0 0 8px; }
+
+.date {
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+
+/* ---------- 3. Masthead ------------------------------------------------- */
+.masthead {
+  text-align: center;
+  padding-bottom: 0;
+  margin-bottom: 48px;
+}
+
+.masthead-top {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+.wordmark {
+  display: block;
+  font-size: var(--wordmark-size);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  padding: 8px 24px 0;
+}
+.wordmark:hover { color: var(--ink); }
+
+.tagline {
+  font-style: italic;
+  font-size: 18px;
+  color: var(--muted);
+  margin: 14px auto 28px;
+  max-width: 560px;
+  padding: 0 24px;
+}
+
+.sections {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 32px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+.sections a {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.sections a[aria-current="page"] { color: var(--accent); }
+
+
+/* ---------- 4. Home ----------------------------------------------------- */
+
+/* Section headings on the home page ("Latest", "Artists", …) */
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-top: 1px solid var(--ink);
+  padding-top: 10px;
+  margin: 64px 0 28px;
+}
+.section-head h2 {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0;
+}
+.page-title {
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px;
+}
+
+/* Lead story: big image left, headline right */
+.lead {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+.lead-media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--card-bg);
+}
+.lead h2 {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+}
+.lead .dek { font-size: 20px; color: var(--muted); margin: 0 0 16px; }
+
+/* Card grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px 32px;
+}
+.card img {
+  width: 100%;
+  aspect-ratio: var(--card-ratio);
+  object-fit: cover;
+  background: var(--card-bg);
+  margin-bottom: 14px;
+  transition: opacity 0.2s;
+}
+.card a:hover img { opacity: 0.85; }
+.card h3 {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0 0 8px;
+}
+.card .dek { color: var(--muted); font-size: 16px; margin: 0 0 8px; }
+
+/* Little "▶" badge on video/interview images */
+.media-wrap { position: relative; }
+.media-wrap .badge {
+  position: absolute;
+  left: 12px;
+  bottom: 26px;
+  background: var(--paper);
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 9px;
+}
+.lead .media-wrap .badge { bottom: 12px; }
+
+/* Artist index */
+.artists {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0 32px;
+}
+.artists li { border-bottom: 1px solid var(--rule); }
+.artists a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 14px 0;
+  font-size: 22px;
+}
+.artists .count { font-family: var(--sans); font-size: 12px; color: var(--muted); }
+
+.empty { color: var(--muted); font-style: italic; }
+
+
+/* ---------- 5. Story page ----------------------------------------------- */
+.story-head {
+  max-width: 860px;
+  margin: 0 auto 36px;
+  text-align: center;
+}
+.story-head h1 {
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  margin: 0 0 18px;
+}
+.story-head .dek {
+  font-size: 22px;
+  font-style: italic;
+  color: var(--muted);
+  margin: 0 auto 18px;
+  max-width: var(--text-width);
+}
+
+.story-media { max-width: 1000px; margin: 0 auto 12px; }
+.story-media video,
+.story-media img {
+  width: 100%;
+  background: #000;
+}
+.story-media video { aspect-ratio: 16 / 9; }  /* change if your videos are vertical, e.g. 9 / 16 */
+.story-media img { background: var(--card-bg); }
+.caption {
+  max-width: 1000px;
+  margin: 0 auto 48px;
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Article text */
+.prose {
+  max-width: var(--text-width);
+  margin: 0 auto;
+  font-size: var(--body-size);
+  line-height: 1.65;
+}
+.prose p { margin: 0 0 1.2em; }
+.prose > p:first-child::first-letter {  /* drop cap on first paragraph */
+  float: left;
+  font-size: 4.2em;
+  line-height: 0.85;
+  font-weight: 600;
+  padding: 0.06em 0.1em 0 0;
+}
+.prose h3 {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin: 2.2em 0 0.8em;
+}
+.prose blockquote {
+  margin: 1.6em 0;
+  padding: 0.6em 0;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+  font-size: 1.5em;
+  line-height: 1.3;
+  font-style: italic;
+}
+.prose blockquote p { margin: 0; }
+.prose ul { padding-left: 1.2em; margin: 0 0 1.2em; }
+.prose li { margin-bottom: 0.4em; }
+.prose a { color: var(--accent); text-decoration: underline; }
+
+/* Interview transcript */
+.transcript {
+  max-width: var(--text-width);
+  margin: 0 auto;
+}
+.transcript ol { list-style: none; padding: 0; margin: 0; }
+.transcript button {
+  display: grid;
+  grid-template-columns: 48px 70px 1fr;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  padding: 14px 0;
+  font-size: 18px;
+  line-height: 1.45;
+}
+.transcript .t   { font-family: var(--sans); font-size: 12px; color: var(--muted); padding-top: 4px; }
+.transcript .who { font-family: var(--sans); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; padding-top: 4px; }
+.transcript .q .said { color: var(--muted); font-style: italic; }
+.transcript button:hover .said { color: var(--accent); }
+.transcript .active .who,
+.transcript .active .t { color: var(--accent); }
+
+.credits {
+  max-width: var(--text-width);
+  margin: 32px auto 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+
+/* ---------- 6. Playlist + player --------------------------------------- */
+.tracks {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: track;
+}
+.tracks button {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: 16px;
+  align-items: baseline;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  padding: 18px 0;
+}
+.tracks .n {
+  font-size: 40px;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--muted);
+}
+.tracks .tt { font-size: 26px; font-weight: 600; display: block; }
+.tracks .tn { font-style: italic; color: var(--muted); display: block; margin-top: 2px; }
+.tracks .ta { font-family: var(--sans); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+.tracks button:hover .tt,
+.tracks .playing .tt,
+.tracks .playing .n { color: var(--accent); }
+.playlist-intro { font-style: italic; color: var(--muted); max-width: 560px; margin: -12px 0 20px; }
+
+.player {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  background: var(--paper);
+  border-top: 1px solid var(--ink);
+  z-index: 10;
+}
+.player-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+.player-btn {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--ink);
+  color: var(--paper);
+  border: 0;
+  padding: 7px 12px;
+}
+.player-btn:hover { background: var(--accent); }
+.player-now { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.player-title { font-weight: 600; margin-right: 8px; }
+.player-artist { font-family: var(--sans); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.player-time { font-family: var(--sans); font-size: 12px; color: var(--muted); }
+.player-line { height: 3px; background: var(--rule); cursor: pointer; }
+.player-fill { height: 100%; width: 0; background: var(--accent); }
+body.has-player { padding-bottom: 64px; }  /* keeps footer above the bar */
+
+
+/* ---------- 7. Footer --------------------------------------------------- */
+.colophon {
+  margin-top: 96px;
+  border-top: 1px solid var(--ink);
+  padding: 40px 0 32px;
+}
+.colophon-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 40px;
+}
+.colophon-name { font-size: 28px; font-weight: 700; margin: 0 0 10px; }
+.colophon p { margin: 0 0 8px; }
+.colophon-contact a { color: var(--accent); }
+.colophon-contact a:hover { text-decoration: underline; }
+.colophon .fine { font-family: var(--sans); font-size: 12px; color: var(--muted); margin: 32px auto 0; }
+
+
+/* ---------- 8. Mobile --------------------------------------------------- */
+@media (max-width: 900px) {
+  .grid, .artists { grid-template-columns: repeat(2, 1fr); }
+  .lead { grid-template-columns: 1fr; gap: 20px; }
+}
+
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .wrap { padding: 0 18px; }
+  .grid, .artists { grid-template-columns: 1fr; }
+  .sections { gap: 4px 20px; }
+  .colophon-grid { grid-template-columns: 1fr; gap: 24px; }
+  .transcript button { grid-template-columns: 40px 1fr; }
+  .transcript .t { grid-row: span 2; }
+  .tracks button { grid-template-columns: 44px 1fr; }
+  .tracks .n { font-size: 28px; }
+  .tracks .ta { grid-column: 2; }
+  .player-time { display: none; }
+  :root { --body-size: 18px; }
+}
